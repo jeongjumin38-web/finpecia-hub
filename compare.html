@@ -36,7 +36,7 @@
     .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
     header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -61,6 +61,12 @@
       display: none; background: #fff; border: 1px solid var(--line);
       border-radius: 10px; padding: 8px 12px; font-weight: 700;
     }
+
+    /* Mobile quick strip (hidden on desktop) */
+    .mobile-quick-nav {
+      display: none;
+    }
+
     .hero { padding: 48px 0 28px; }
     .hero-card {
       background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
@@ -127,11 +133,12 @@
     summary { font-weight: 700; cursor: pointer; list-style: none; }
     details p { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
     footer {
-      margin-top: 48px; padding: 32px 0 48px;
+      margin-top: 48px; padding: 32px 0 84px;
       border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
     .footer-links a:hover { color: var(--text); text-decoration: underline; }
+
     @media (max-width: 860px) {
       nav { display: none; }
       nav.open {
@@ -140,29 +147,68 @@
         padding: 16px 20px; border-bottom: 1px solid var(--line);
       }
       .menu-btn { display: inline-flex; }
+
+      .mobile-quick-nav {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 20px 10px;
+        border-top: 1px solid #f1f5f9;
+        background: rgba(255, 255, 255, 0.98);
+      }
+      .mobile-quick-nav::-webkit-scrollbar { display: none; }
+      .mobile-quick-nav a {
+        flex: 0 0 auto;
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--muted);
+        background: #f1f5f9;
+        border: 1px solid transparent;
+        white-space: nowrap;
+      }
+      .mobile-quick-nav a.active {
+        color: var(--accent-dark);
+        background: var(--accent-soft);
+        border-color: #99f6e4;
+        font-weight: 700;
+      }
+
       .hub-grid, .grid-3 { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 600px) {
-      .hero-card { padding: 28px 20px; }
+      .hero { padding: 26px 0 18px; }
+      .hero-card { padding: 26px 20px; }
       .hub-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .nav-actions .btn-primary { padding: 9px 12px; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="index.html">핀페시아 정보 허브</a>
+      <a class="brand" href="/index.html">핀페시아 정보 허브</a>
       <nav id="mainNav">
-        <a href="index.html">홈</a>
-        <a href="compare.html" class="active">제품 비교</a>
-        <a href="safety.html">복용·안전</a>
-        <a href="shipping.html">구매·배송</a>
-        <a href="faq.html">FAQ</a>
+        <a href="/index.html">홈</a>
+        <a href="/compare.html" class="active">제품 비교</a>
+        <a href="/safety.html">복용·안전</a>
+        <a href="/shipping.html">구매·배송</a>
+        <a href="/faq.html">FAQ</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-primary" href="https://generic-pharms.com" target="_blank" rel="noopener noreferrer">구매처 알아보기</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기">메뉴</button>
       </div>
+    </div>
+    <div class="mobile-quick-nav" aria-label="모바일 빠른 메뉴">
+      <a href="/index.html">홈</a>
+      <a href="/compare.html" class="active">제품 비교</a>
+      <a href="/safety.html">복용·안전</a>
+      <a href="/shipping.html">구매·배송</a>
+      <a href="/faq.html">FAQ</a>
     </div>
   </header>
   <main class="container">
@@ -173,7 +219,7 @@
         <p class="lead">주성분 함량 기준과 포지션, 복용 루틴 관점에서 핵심 차이를 정리했습니다.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://generic-pharms.com" target="_blank" rel="noopener noreferrer">구매처 알아보기</a>
-          <a class="btn btn-ghost" href="safety.html">안전 주의사항 보기</a>
+          <a class="btn btn-ghost" href="/safety.html">안전 주의사항 보기</a>
         </div>
       </div>
     </section>
@@ -215,12 +261,12 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="index.html">홈</a>
-        <a href="compare.html">제품 비교</a>
-        <a href="safety.html">복용·안전</a>
-        <a href="shipping.html">구매·배송</a>
-        <a href="faq.html">FAQ</a>
-        <a href="sitemap.xml">sitemap.xml</a>
+        <a href="/index.html">홈</a>
+        <a href="/compare.html">제품 비교</a>
+        <a href="/safety.html">복용·안전</a>
+        <a href="/shipping.html">구매·배송</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
       </div>
       <p><strong>안내 및 면책:</strong> 본 사이트는 일반 정보 제공 목적의 허브이며 의약품 직접 판매나 의료 행위를 대체하지 않습니다. 외부 링크(generic-pharms.com) 이용 시 해당 사이트의 약관과 정책을 확인하세요.</p>
       <p>© 2026 핀페시아 정보 허브</p>

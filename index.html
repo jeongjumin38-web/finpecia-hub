@@ -97,12 +97,41 @@
     .sec-head h2 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
     .sec-head p { margin: 0; color: var(--muted); }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius); padding: 22px;
     }
     .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .table-wrap {
+      overflow-x: auto; background: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.94rem; }
+    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: #f1f5f9; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .checklist { display: grid; gap: 10px; }
+    .check-item {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px; cursor: pointer;
+    }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .progress-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-soft); color: var(--accent-dark);
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+    details {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 10px;
+    }
+    summary { font-weight: 700; cursor: pointer; list-style: none; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
     footer {
       margin-top: 48px; padding: 32px 0 84px;
       border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;
@@ -119,7 +148,6 @@
       }
       .menu-btn { display: inline-flex; }
 
-      /* Sticky quick menu bar right under header on mobile */
       .mobile-quick-nav {
         display: flex;
         gap: 8px;
@@ -154,7 +182,7 @@
     @media (max-width: 600px) {
       .hero { padding: 26px 0 18px; }
       .hero-card { padding: 26px 20px; }
-      .hub-grid, .grid-3 { grid-template-columns: 1fr; }
+      .hub-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .nav-actions .btn-primary { padding: 9px 12px; font-size: 0.84rem; }
     }
   </style>
@@ -162,13 +190,13 @@
 <body>
   <header>
     <div class="container nav-wrap">
-      <a class="brand" href="index.html">핀페시아 정보 허브</a>
+      <a class="brand" href="/index.html">핀페시아 정보 허브</a>
       <nav id="mainNav">
-        <a href="index.html" class="active">홈</a>
-        <a href="compare.html">제품 비교</a>
-        <a href="safety.html">복용·안전</a>
-        <a href="shipping.html">구매·배송</a>
-        <a href="faq.html">FAQ</a>
+        <a href="/index.html" class="active">홈</a>
+        <a href="/compare.html">제품 비교</a>
+        <a href="/safety.html">복용·안전</a>
+        <a href="/shipping.html">구매·배송</a>
+        <a href="/faq.html">FAQ</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-primary" href="https://generic-pharms.com" target="_blank" rel="noopener noreferrer">구매처 알아보기</a>
@@ -176,14 +204,13 @@
       </div>
     </div>
     <div class="mobile-quick-nav" aria-label="모바일 빠른 메뉴">
-      <a href="index.html" class="active">홈</a>
-      <a href="compare.html">제품 비교</a>
-      <a href="safety.html">복용·안전</a>
-      <a href="shipping.html">구매·배송</a>
-      <a href="faq.html">FAQ</a>
+      <a href="/index.html" class="active">홈</a>
+      <a href="/compare.html">제품 비교</a>
+      <a href="/safety.html">복용·안전</a>
+      <a href="/shipping.html">구매·배송</a>
+      <a href="/faq.html">FAQ</a>
     </div>
   </header>
-
   <main class="container">
     <section class="hero">
       <div class="hero-card">
@@ -194,16 +221,16 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://generic-pharms.com" target="_blank" rel="noopener noreferrer">구매처 알아보기</a>
-          <a class="btn btn-ghost" href="compare.html">제품 비교 보기</a>
+          <a class="btn btn-ghost" href="/compare.html">제품 비교 보기</a>
         </div>
       </div>
     </section>
 
     <div class="hub-grid">
-      <a class="hub-card" href="compare.html"><strong>01. 제품 비교</strong><span>핀페시아·에프페시아·성분</span></a>
-      <a class="hub-card" href="safety.html"><strong>02. 복용·안전</strong><span>금기 대상 및 주의사항</span></a>
-      <a class="hub-card" href="shipping.html"><strong>03. 구매·배송</strong><span>주문 전 체크리스트</span></a>
-      <a class="hub-card" href="faq.html"><strong>04. FAQ</strong><span>자주 묻는 질문·스키마</span></a>
+      <a class="hub-card" href="/compare.html"><strong>01. 제품 비교</strong><span>핀페시아·에프페시아·성분</span></a>
+      <a class="hub-card" href="/safety.html"><strong>02. 복용·안전</strong><span>금기 대상 및 주의사항</span></a>
+      <a class="hub-card" href="/shipping.html"><strong>03. 구매·배송</strong><span>주문 전 체크리스트</span></a>
+      <a class="hub-card" href="/faq.html"><strong>04. FAQ</strong><span>자주 묻는 질문·스키마</span></a>
     </div>
 
     <section>
@@ -227,26 +254,25 @@
       </div>
     </section>
   </main>
-
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="index.html">홈</a>
-        <a href="compare.html">제품 비교</a>
-        <a href="safety.html">복용·안전</a>
-        <a href="shipping.html">구매·배송</a>
-        <a href="faq.html">FAQ</a>
-        <a href="sitemap.xml">sitemap.xml</a>
+        <a href="/index.html">홈</a>
+        <a href="/compare.html">제품 비교</a>
+        <a href="/safety.html">복용·안전</a>
+        <a href="/shipping.html">구매·배송</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/sitemap.xml">sitemap.xml</a>
       </div>
       <p><strong>안내 및 면책:</strong> 본 사이트는 일반 정보 제공 목적의 허브이며 의약품 직접 판매나 의료 행위를 대체하지 않습니다. 외부 링크(generic-pharms.com) 이용 시 해당 사이트의 약관과 정책을 확인하세요.</p>
       <p>© 2026 핀페시아 정보 허브</p>
     </div>
   </footer>
-
   <script>
     const menuBtn = document.getElementById('menuBtn');
     const mainNav = document.getElementById('mainNav');
     menuBtn?.addEventListener('click', () => mainNav.classList.toggle('open'));
   </script>
+
 </body>
 </html>
