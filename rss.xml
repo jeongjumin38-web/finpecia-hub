@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>핀페시아·에프페시아 정보 허브</title>
+    <link>https://finpecia-hub.nakh8201.workers.dev/</link>
+    <description>피나스테리드 1mg 제네릭 정보를 제품 비교, 복용·안전, 구매·배송, FAQ로 정리한 정보 허브 피드</description>
+    <language>ko</language>
+    <lastBuildDate>Tue, 22 Dec 2026 10:16:00 +0000</lastBuildDate>
+    <atom:link href="https://finpecia-hub.nakh8201.workers.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>핀페시아 vs 에프페시아 비교</title>
+      <link>https://finpecia-hub.nakh8201.workers.dev/compare.html</link>
+      <guid isPermaLink="true">https://finpecia-hub.nakh8201.workers.dev/compare.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0000</pubDate>
+      <description>주성분 함량 기준과 포지션, 1일 1정 복용 기준을 한눈에 비교했습니다.</description>
+    </item>
+    <item>
+      <title>복용 전 안전 주의사항</title>
+      <link>https://finpecia-hub.nakh8201.workers.dev/safety.html</link>
+      <guid isPermaLink="true">https://finpecia-hub.nakh8201.workers.dev/safety.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:10:00 +0000</pubDate>
+      <description>금기 대상, 이상 징후 시 대응, 복용·생활 체크 포인트를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구매·배송 체크리스트</title>
+      <link>https://finpecia-hub.nakh8201.workers.dev/shipping.html</link>
+      <guid isPermaLink="true">https://finpecia-hub.nakh8201.workers.dev/shipping.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:20:00 +0000</pubDate>
+      <description>주문 전 확인해야 할 함량·수량·정책 및 수령 일정 점검표입니다.</description>
+    </item>
+    <item>
+      <title>자주 묻는 질문 (FAQ)</title>
+      <link>https://finpecia-hub.nakh8201.workers.dev/faq.html</link>
+      <guid isPermaLink="true">https://finpecia-hub.nakh8201.workers.dev/faq.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:30:00 +0000</pubDate>
+      <description>비교 차이, 누락 복용 대응, 외용 관리 병행 등 핵심 질문을 모았습니다.</description>
+    </item>
+  </channel>
+</rss>
